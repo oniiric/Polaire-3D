@@ -49,14 +49,89 @@ dialog{background:#121c2c;color:inherit;padding:0;border:1px solid #3b4e64;borde
 @media(max-width:825px){.comparison{max-width:460px}.atlas #mc .galleryCompare{gap:3px;padding:6px}.atlas #mc .galleryCompare small{display:none}.atlas #mc .galleryCompare #pctLabel{display:none}.atlas #mc .galleryCompare button{padding:5px;font-size:11px}.atlas .catalogGrid{max-height:45dvh}.lineGrip span{width:30px;height:30px}.atlas #mc #showModes button{font-size:11px}.atlas #mc .fcWrap{gap:10px}}
 .atlas #mc .galleryCompare #loadPage{background:#193433;color:#9beeda;padding:6px 10px}
 @media(max-width:825px){.atlas #mc .galleryCompare #loadPage{flex:1;font-size:11px;padding:4px 2px}.atlas #mc .galleryCompare{justify-content:center}.atlas #mc #galleryShare{width:30%;max-width:100%}.atlas #mc .galleryCompare small{display:inline;margin:5px 8px;font-size:11px}.atlas .catalogGrid{max-height:42dvh}}
+#equipmentDialog{width:min(855px,95vw);max-height:94dvh}
+#equipmentDialog .mhead{background:#121c2c;position:sticky;top:0;z-index:3}
+#equipForm{padding:18px 23px 20px}
+#equipForm input:not([hidden]),#equipForm select{display:block;color:#e5edf8;background:#091320;border:1px solid #33425a;border-radius:9px;width:100%;margin:6px 0 13px;padding:10px;font-size:14px;min-width:0}
+#equipForm label{font-size:13px;color:#c3d0dd;min-width:0}
+#equipForm h3{margin:18px 0 12px;color:#83e5cd;font-size:14px}
+#equipForm small{font-size:12px;line-height:1.55;display:block}
+.profilePick,.eqrow,.eqwrap,.gearMetrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.profilePick{grid-template-columns:1fr auto;align-items:center;margin-bottom:16px}
+#equipForm #gearPick{margin:0}
+#equipForm button{font-size:13px;white-space:nowrap}
+.eqwrap{gap:22px}
+#stats{background:#091320;border:1px solid #293b53;border-radius:13px;padding:14px;text-align:center;align-self:start;min-width:0}
+#trial{width:min(100%,26dvh,245px);height:auto;display:block;margin:6px auto}
+#trialTarget{font-size:14px;font-weight:700}
+#trialFit{font-size:12px}
+.gearMetrics{border-top:1px solid #293b53;padding-top:11px;margin-top:12px;gap:12px 4px}
+.gearMetrics b{display:block;color:#dfebfb;font-size:13px;margin-top:2px}
+#gearErr{font-size:13px;color:#ffbe8e;margin-top:10px}
+#gearNotice{color:var(--mint)}
+.saveHint{margin-top:13px;margin-bottom:12px}
+.eqActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#gearApply{margin-left:auto;padding:12px 23px}
+#equipForm button:disabled{opacity:.5;cursor:default}
+#gearOpen{pointer-events:auto;background:none;border:0;text-align:left;padding:0;max-width:65%;cursor:pointer;color:inherit}
+#gearOpen small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gearOpen:hover small,#gearField{color:var(--mint)}
+#equipment{font-weight:600;background:#182638;font-size:13px}
+#equipment svg{width:17px;height:17px}
+#mc .equipLink{color:var(--mint);max-width:45%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block}
+#mc .tnav{flex-shrink:0}
+.atlas #mc .picture .thumbPhoto{height:100%;width:100%}
+@media(max-width:940px){#site{display:none}}
+@media(max-width:690px){#equipment{padding:7px;gap:0}#equipment span{display:none}.eqwrap{grid-template-columns:1fr;gap:9px}#equipForm{padding:12px 14px}#equipmentDialog .mhead{padding:10px 15px}#equipmentDialog .mhead h2{font-size:17px}#equipForm button,#equipForm label{font-size:12px}#equipForm button{padding:9px 7px}#gearApply{padding:10px 12px}#equipForm .profilePick{gap:7px}#equipForm #trial{width:155px}#equipForm .eqActions{position:sticky;bottom:0;background:#121c2c;padding:8px 0;gap:5px}.gearMetrics b{font-size:12px}#mc .equipLink{max-width:35%}#mc .spread.frameTop{gap:4px}#mc .spread.frameTop .equipLink{max-width:27%}}
+@media(max-width:460px){header .brand svg{display:none}header .brand{font-size:16px}header #dateBtn{font-size:10px;padding:6px}.atlas .mhead h2{max-width:85%;overflow-wrap:anywhere}#equipForm .eqActions button{font-size:11px}#equipment svg{width:15px;height:15px}}
+@media(max-width:360px){header .brand{display:none}#equipForm .eqActions{justify-content:center}#gearApply{margin:0}}
+.atlas #mc .plate #skyLayer{width:100%;height:100%}
+.atlas .picture{aspect-ratio:auto}
+.atlas .picture canvas{height:auto;max-width:100%}
+.atlas .picture:has(canvas[width="340"]){min-height:0}
+#equipmentDialog [hidden]{display:none!important}
+#equipmentDialog .primary{width:auto}
+#gearOpen{z-index:1}
+#gearOpen small{display:block}
+.atlas #mc .card .picture canvas{aspect-ratio:auto}
+.atlas #mc .card .picture{margin:auto}
+.atlas #mc .card .picture canvas:not(.thumbPhoto){height:auto}
+@media(max-width:520px){#mc .frameTop #frameGear{max-width:29%;font-size:11px}}
 </style></head>
-<body>
-<header><div class="brand"><svg width="35" height="35" viewBox="0 0 42 42" fill="none"><circle cx="21" cy="21" r="13" stroke="#84e6ce" stroke-width="1.5"/><ellipse cx="21" cy="21" rx="22" ry="7" stroke="#84e6ce" stroke-width="1.8" transform="rotate(-42 21 21)"/><path d="M21 7 L24 18 L34 21 L24 24 L21 35 L18 24 L8 21 L18 18Z" fill="#dcfff2"/></svg>Polaire</div><button id="library" class="lib"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/></svg>Catalogue</button><div class="spacer"></div>
+<body><dialog id="equipmentDialog" aria-labelledby="eqTitle">
+<div class="mhead"><h2 id="eqTitle">Mon matériel</h2><button class="square" id="gearCancel" aria-label="Fermer">×</button></div>
+<form id="equipForm" novalidate>
+ <div class="profilePick"><select aria-label="Profils de cette session" id="gearPick"></select><button type="button" id="newGear">＋ Nouveau</button></div>
+ <div class="eqwrap">
+  <div class="formgear">
+   <label>Nom du profil<input id="opt_name" required maxlength="64" placeholder="Lunette ou objectif · Caméra"></label>
+   <div class="eqrow"><label>Focale native (mm)<input id="opt_focal" inputmode="decimal" required></label><label>Facteur optique ×<input id="opt_factor" inputmode="decimal" required></label></div>
+   <small>1 sans correcteur de focale, 0,8 pour un réducteur 0,8×, 2 pour une Barlow 2×.</small>
+   <h3>Capteur avant binning</h3>
+   <div class="eqrow"><label>Largeur (px)<input id="opt_width" inputmode="numeric" required></label><label>Hauteur (px)<input id="opt_height" inputmode="numeric" required></label></div>
+   <div class="eqrow"><label>Taille du pixel (µm)<input id="opt_pitch" inputmode="decimal" required></label><label>Binning<select id="opt_bin"></select></label></div>
+   <small>Pixels carrés. La simulation 3D conserve la Star Adventurer 2i.</small>
+   <div role="alert" id="gearErr"></div>
+  </div>
+  <div id="stats">
+   <div id="trialTarget"></div><canvas id="trial" width="640" height="640" aria-label="Aperçu du cadrage"></canvas><div id="trialFit"></div>
+   <div class="gearMetrics" aria-live="polite">
+   <div><small>Champ du capteur</small><b id="outField"></b></div><div><small>Résolution</small><b id="outSize"></b></div>
+   <div><small>Focale effective</small><b id="eff"></b></div><div><small>Échantillonnage</small><b id="sample"></b></div>
+   </div>
+  </div>
+ </div>
+ <div class="saveHint"><small id="gearNotice" role="status"></small><small>Profils gardés pour la session. Le .env inclut le profil et le lieu. Garde-le privé.</small></div>
+ <div class="eqActions"><input type="file" id="gearFile" hidden><button type="button" id="gearLoad">Charger .env</button><button type="button" id="gearSave">Exporter .env</button><button class="primary" id="gearApply">Appliquer</button></div>
+</form>
+</dialog>
+
+<header><div class="brand"><svg width="35" height="35" viewBox="0 0 42 42" fill="none"><circle cx="21" cy="21" r="13" stroke="#84e6ce" stroke-width="1.5"/><ellipse cx="21" cy="21" rx="22" ry="7" stroke="#84e6ce" stroke-width="1.8" transform="rotate(-42 21 21)"/><path d="M21 7 L24 18 L34 21 L24 24 L21 35 L18 24 L8 21 L18 18Z" fill="#dcfff2"/></svg>Polaire</div><button id="library" class="lib"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/></svg>Catalogue</button><button id="equipment" aria-label="Matériel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h4l2-3h6l2 3h4a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/><circle cx="12" cy="12.5" r="4.3"/></svg><span>Matériel</span></button><div class="spacer"></div>
 <button class="borderless" id="site"><i data-i="pin"></i><span id="coords"></span></button><button id="dateBtn"><i data-i="calendar"></i><span id="dateTxt"></span><i data-i="down"></i></button><button id="help" class="square" title="Mode d’emploi" aria-label="Mode d’emploi"><i data-i="help"></i></button></header>
 <main>
 <section class="stage">
 <div id="space"><canvas id="sky"></canvas><canvas id="scene" aria-label="Monture équatoriale en trois dimensions. Glisse pour tourner la vue et zoome avec la molette ou deux doigts." tabindex="0"></canvas><canvas id="labels"></canvas>
-<div class="gear"><b>Star Adventurer 2i</b><small>Askar 60F · ASI533MC Pro</small></div>
+<button class="gear" id="gearOpen" title="Changer de matériel"><b>Star Adventurer 2i</b><small id="gearName"></small><small id="gearField"></small></button>
 <div id="reading" hidden></div><div class="tools"><button id="home" class="square" title="Recentrer la vue" aria-label="Recentrer"><i data-i="reset"></i></button><button id="plus" class="square" title="Zoom avant" aria-label="Zoom avant">+</button><button id="minus" class="square" title="Zoom arrière" aria-label="Zoom arrière">−</button><button id="tag" class="square" title="Afficher ou masquer les repères" aria-label="Repères" aria-pressed="true"><i data-i="tag"></i></button></div>
 <div class="viewbar"><div id="views"><button data-v="0" class="active">3D</button><button data-v="1">Axe AD</button><button data-v="2">Axe Déc.</button></div><small id="hint"><i data-i="drag"></i> Glisse pour tourner</small></div>
 </div>
@@ -508,7 +583,7 @@ function setupOptions(){
  el('start').value=start
 }
 function origin(){
- if(sim.ref)return (sim.st?'Centre '+sim.st[0]+' dans ASIImg.':'Centre de départ saisi en J2000.')+' Cap '+f(sim.ref.az)+'°, hauteur '+f(sim.ref.alt)+'°.'+(sim.ref.alt<=0?' Repère sous l’horizon !':'')
+ if(sim.ref)return (sim.st?'Centre '+sim.st[0]+' sur une image.':'Centre de départ saisi en J2000.')+' Cap '+f(sim.ref.az)+'°, hauteur '+f(sim.ref.alt)+'°.'+(sim.ref.alt<=0?' Repère sous l’horizon !':'')
  if(start==='south')return 'Tube plein sud, à '+f(90-lat)+'° au-dessus de l’horizon. Barre horizontale vers '+(signCW>0?'l’est.':'l’ouest.')
  if(start==='pole')return 'Tube parallèle à l’axe polaire, vers le nord. Barre de contrepoids au plus bas.'
  return 'Tube horizontal vers '+(start==='east'?'l’est.':'l’ouest.')+' Barre de contrepoids '+((start==='east'?1:-1)*signCW>0?'au plus bas.':'en haut. Vérifie le dégagement.')
@@ -540,10 +615,10 @@ function stop(){playing=false;cancelAnimationFrame(raf);el('play').innerHTML=ico
 function instruction(k){
  phase=k;readout();let {t,da,dd,obj,risk}=sim;
  const caution=risk||sim.sun.alt>=0?'Simulation uniquement au soleil. Ne vise jamais le Soleil. ':t.alt<=0||sim.ref?.alt<=0?'Sous l’horizon. Modifie l’heure ou le repère. ':'';
- let list=[['Prépare la position de départ',origin()+' Garde la base polaire fixe.'],['AD · '+moveText(da,true),'Sur STOP, soutiens la lunette. Libère la couronne AD et pivote sans toucher au frein de déclinaison. Resserre la couronne.'],['Déc. · '+moveText(dd,false),'Retiens le tube. Desserre le frein du support en L, oriente la lunette et resserre. Termine avec la molette fine.'],['Contrôle dans ASIStudio', 'Cap '+f(t.az)+'° '+dir(t.az)+', hauteur '+f(t.alt)+'°. Sélectionne N et '+(obj[4]==='Moon'?'le mode Lune. Ajuste dans ASICap.':'le mode étoile. Vérifie le centre dans ASIImg avec une pose de 2 à 5 s.')]];
+ let list=[['Prépare la position de départ',origin()+' Garde la base polaire fixe.'],['AD · '+moveText(da,true),'Sur STOP, soutiens la lunette. Libère la couronne AD et pivote sans toucher au frein de déclinaison. Resserre la couronne.'],['Déc. · '+moveText(dd,false),'Retiens le tube. Desserre le frein du support en L, oriente la lunette et resserre. Termine avec la molette fine.'],['Contrôle du cadrage', 'Cap '+f(t.az)+'° '+dir(t.az)+', hauteur '+f(t.alt)+'°. Sélectionne N et '+(obj[4]==='Moon'?'le mode Lune. Ajuste sur une image.':'le mode étoile. Vérifie le centre avec une pose test de 2 à 5 s.')]];
  if(Math.abs(da)<.00014)list[1][1]='Laisse la couronne AD serrée. Vérifie le cadrage avant de passer à la déclinaison.';
  if(Math.abs(dd)<.00014)list[2][1]='Aucun déplacement en déclinaison. Laisse le frein du support en L serré.';
- if(t.moving&&obj[4]!=='Moon')list[3][1]='Cap '+f(t.az)+'°, hauteur '+f(t.alt)+'°. Sélectionne N et le mode étoile. Vérifie le centrage dans ASICap.';
+ if(t.moving&&obj[4]!=='Moon')list[3][1]='Cap '+f(t.az)+'°, hauteur '+f(t.alt)+'°. Sélectionne N et le mode étoile. Vérifie le centrage sur une image.';
  if(view===1&&tags&&k<2){list[k][0]='Barre de contrepoids · '+barTime(sim.a0)+' → '+barTime(sim.a);list[k][1]='Regarde vers le nord depuis le côté oculaire, dans l’axe polaire, tête droite. '+(k===0?'Le zéro du réticule ne donne pas l’AD.':'Sur STOP, retiens le tube. Libère la couronne, tourne vers le repère vert, puis resserre.')}
  show('count','0'+(k+1));show('stepTitle',list[k][0]);show('stepDesc',caution+list[k][1]);el('next').innerHTML=icon(k===3?'reset':'right');el('next').ariaLabel=el('next').title=k===3?'Revenir au départ':'Étape suivante';
  document.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('active',+x.dataset.s===k));el('moveA').classList.toggle('selmove',k===1);el('moveD').classList.toggle('selmove',k===2)
@@ -580,42 +655,175 @@ function enter(isStart){
 el('start').onchange=e=>{if(e.target.value==='other'){e.target.value=start;enter(true)}else{start=e.target.value;side=0;update()}};
 modal.onclose=()=>{el('start').value=start;modal.className='';mc.innerHTML=''};
 function settings(){
- let [d,t]=localParts(when);
- dialog('Lieu et heure de visée','<form id="form"><p>Heure de Paris, changement été/hiver automatique. Le calcul reste figé à l’instant choisi.</p><div class="spread"><label>Date<input type="date" min="2000-01-01" max="2099-12-31" required id="date" value="'+d+'"></label><label>Heure<input id="time" type="time" step="1" value="'+t+'" required></label></div><div style="margin-bottom:14px"><button type="button" id="loadSite">Charger .env</button><input id="siteFile" type="file" style="display:none"><small id="fileStatus" role="status">Lecture locale des coordonnées, sans envoi du fichier.</small></div><div class="spread"><label>Latitude nord (°)<input id="lat" type="number" step="any" min="0.01" max="89.99" value="'+lat+'" required></label><label>Longitude est (°)<input id="lon" type="number" min="-180" max="180" step="any" value="'+lon+'" required></label></div><p>Hémisphère Nord. Longitude négative à l’ouest. Si 02 h se répète en octobre, la première occurrence est utilisée.</p><div class="err" id="error"></div><div class="spread"><button type="button" id="now">Maintenant</button><button type="button" id="default">Exemple Orion</button><button class="primary">Appliquer</button></div></form>');
+ let [d,t]=localParts(when),pendingProfile=null,loadIndex=0;
+ dialog('Lieu et heure de visée','<form id="form"><p>Heure de Paris, changement été/hiver automatique. Le calcul reste figé à l’instant choisi.</p><div class="spread"><label>Date<input type="date" min="2000-01-01" max="2099-12-31" required id="date" value="'+d+'"></label><label>Heure<input id="time" type="time" step="1" value="'+t+'" required></label></div><div style="margin-bottom:14px"><button type="button" id="loadSite">Charger .env</button><input id="siteFile" type="file" style="display:none"><small id="fileStatus" role="status">Lecture locale du lieu et du matériel.</small></div><div class="spread"><label>Latitude nord (°)<input id="lat" type="number" step="any" min="0.01" max="89.99" value="'+lat+'" required></label><label>Longitude est (°)<input id="lon" type="number" min="-180" max="180" step="any" value="'+lon+'" required></label></div><p>Hémisphère Nord. Longitude négative à l’ouest. Si 02 h se répète en octobre, la première occurrence est utilisée.</p><div class="err" id="error"></div><div class="spread"><button type="button" id="now">Maintenant</button><button type="button" id="default">Exemple Orion</button><button class="primary">Appliquer</button></div></form>');
  el('loadSite').onclick=()=>el('siteFile').click();
  el('siteFile').onchange=async e=>{
-  const file=e.target.files[0], form=el('form'), status=el('fileStatus');
+  const file=e.target.files[0], form=el('form'), status=el('fileStatus'),seq=++loadIndex;
   if(!file)return;
   e.target.value='';
   try{
-   if(file.size>16384)throw Error();
-   const values={};
-   for(const line of (await file.text()).split(/\r?\n/)){
-    const row=line.trim();
-    if(!row||row.startsWith('#'))continue;
-    const match=/^(LATITUDE|LONGITUDE)\s*=\s*([+-]?\d+(?:[.,]\d+)?)\s*(?:#.*)?$/.exec(row);
-    if(!match||Object.hasOwn(values,match[1]))throw Error();
-    values[match[1]]=Number(match[2].replace(',','.'));
-   }
-   if(!(values.LATITUDE>=0.01&&values.LATITUDE<=89.99&&Math.abs(values.LONGITUDE)<=180))throw Error();
-   if(form!==el('form'))return;
-   el('lat').value=values.LATITUDE;el('lon').value=values.LONGITUDE;
-   status.textContent='Coordonnées chargées. Clique sur Appliquer pour les utiliser.';
-  }catch{status.textContent='Fichier invalide. Vérifie les deux lignes LATITUDE et LONGITUDE du modèle .env.example.'}
+   const loaded=await readProfile(file);
+   if(form!==el('form')||seq!==loadIndex)return;
+   pendingProfile=loaded.p;
+   if(loaded.site){el('lat').value=loaded.site[0];el('lon').value=loaded.site[1]}
+   status.textContent=(loaded.site?'Coordonnées chargées. ':'')+(pendingProfile?'Profil · '+pendingProfile.name+'. ':'')+'Clique sur Appliquer.';
+  }catch{if(seq===loadIndex){pendingProfile=null;status.textContent='Fichier invalide. Vérifie le modèle .env.example.'}}
+
  };
  el('now').onclick=()=>{let [d,t]=localParts(new Date());el('date').value=d;el('time').value=t};
  el('default').onclick=()=>{lat=45.0;lon=5.0;when=new Date('2026-12-30T19:05:00Z');idx=0;start='south';side=0;modal.close();update()};
- el('form').onsubmit=e=>{e.preventDefault();let tm=el('time').value,dt=paris(el('date').value+'T'+tm+(tm.length===5?':00':''));if(!dt){show('error','Heure inexistante à Paris. Choisis une autre heure.');return}when=dt;lat=+el('lat').value;lon=+el('lon').value;side=0;modal.close();update()}
+ el('form').onsubmit=e=>{e.preventDefault();let tm=el('time').value,dt=paris(el('date').value+'T'+tm+(tm.length===5?':00':''));if(!dt){show('error','Heure inexistante à Paris. Choisis une autre heure.');return}selectEquipment(pendingProfile);when=dt;lat=+el('lat').value;lon=+el('lon').value;side=0;modal.close();update()}
 }
 el('site').onclick=el('dateBtn').onclick=settings;
 el('detail').onclick=()=>{
  let {t,lst,a0,da,dd,d0,obj,ref,st,a}=sim,s=da/360*86164.09;
- dialog('Du calcul à la monture','<p>Coordonnées apparentes à la date choisie, calculées pour ton lieu. Le temps sidéral local donne l’AD au méridien supérieur. Les valeurs du jour tiennent compte de la précession. Le cadrage J2000 reste celui de ta fiche.</p><div class="math">Temps sidéral local &nbsp; '+hms(lst)+'<br>Départ &nbsp; '+(start==='pole'?'AD indéfinie au pôle':hms(lst+a0))+' &nbsp; / &nbsp; '+dms(d0)+'<br>Cible &nbsp; '+hms(t.ra)+' &nbsp; / &nbsp; '+dms(t.dc)+'<br>Angle horaire de la cible &nbsp; '+(a>0?'−':'+')+hms(Math.abs(a))+'</div><h3>1 · Tourner en AD</h3><p>'+ (start==='pole'?'Au pôle, la barre en position basse fixe la référence de rotation. Tourne d’abord le support, tube toujours parallèle à l’axe polaire.':'AD de la cible moins AD du départ, ramenée au chemin angulaire le plus court.')+' <b>'+moveText(da,true)+'</b>. Une heure d’AD correspond à 15° de rotation. La 2i ne permet pas de saisir ces valeurs. Libère la couronne pour un grand déplacement, puis resserre. Vérifie le passage du lest, du tube et des câbles.</p><p><b>Vue Axe AD</b> · Côté oculaire, vers le nord, imagine une horloge verticale. La barre passe de '+barTime(a0)+' à '+barTime(a)+'. Cette lecture sur 12 heures est indicative. Elle donne la position du contrepoids, pas les coordonnées de la cible.</p><h3>2 · Tourner en déclinaison</h3><p>Déc. finale moins Déc. de départ, soit <b>'+moveText(dd,false)+'</b>. Environ '+f(Math.abs(dd)/1.589,2)+' fois la largeur du champ de 1,59° sur cet axe. Le nord peut être incliné à l’écran. Ne confonds pas le frein du L et la fixation de la lunette.</p>'+
+ dialog('Du calcul à la monture','<p>Coordonnées apparentes à la date choisie, calculées pour ton lieu. Le temps sidéral local donne l’AD au méridien supérieur. Les valeurs du jour tiennent compte de la précession. Le cadrage J2000 reste celui de ta fiche.</p><div class="math">Temps sidéral local &nbsp; '+hms(lst)+'<br>Départ &nbsp; '+(start==='pole'?'AD indéfinie au pôle':hms(lst+a0))+' &nbsp; / &nbsp; '+dms(d0)+'<br>Cible &nbsp; '+hms(t.ra)+' &nbsp; / &nbsp; '+dms(t.dc)+'<br>Angle horaire de la cible &nbsp; '+(a>0?'−':'+')+hms(Math.abs(a))+'</div><h3>1 · Tourner en AD</h3><p>'+ (start==='pole'?'Au pôle, la barre en position basse fixe la référence de rotation. Tourne d’abord le support, tube toujours parallèle à l’axe polaire.':'AD de la cible moins AD du départ, ramenée au chemin angulaire le plus court.')+' <b>'+moveText(da,true)+'</b>. Une heure d’AD correspond à 15° de rotation. La 2i ne permet pas de saisir ces valeurs. Libère la couronne pour un grand déplacement, puis resserre. Vérifie le passage du lest, du tube et des câbles.</p><p><b>Vue Axe AD</b> · Côté oculaire, vers le nord, imagine une horloge verticale. La barre passe de '+barTime(a0)+' à '+barTime(a)+'. Cette lecture sur 12 heures est indicative. Elle donne la position du contrepoids, pas les coordonnées de la cible.</p><h3>2 · Tourner en déclinaison</h3><p>Déc. finale moins Déc. de départ, soit <b>'+moveText(dd,false)+'</b>. Environ '+f(Math.abs(dd)/(fovY/60),2)+' fois la hauteur du champ de '+f(fovY/60,3)+'° si le nord est en haut. Le nord peut être incliné à l’écran. Ne confonds pas le frein du L et la fixation de la lunette.</p>'+
  (ref&&!t.moving&&s>1&&s<900?'<h3>Option sans graduation · Dérive en AD</h3><p>Pour ce petit décalage vers l’est, centre d’abord le repère avec le suivi étoile sur N. Passe sur STOP pendant <b>'+Math.floor(Math.round(s)/60)+' min '+pad(Math.round(s)%60)+' s</b>, freins serrés, puis remets N. Le ciel aura défilé en AD. Termine la déclinaison à la main. Durée indicative pour une étoile fixe, à contrôler sur une image.</p>':'')+'<h3>3 · Affiner le cadre</h3><p>Le suivi ne déplace pas automatiquement la lunette vers la cible. Entre les poses, teste une flèche AD brièvement en mode étoile ou Lune. Reprends une image avant de poursuivre. Ajuste la molette du L par petites touches. En cas de résistance, arrête.</p><p>Cap mesuré depuis le nord géographique vers l’est. Hauteur mesurée depuis l’horizon, sans réfraction ni relief. Les coordonnées de catalogue J2000 et celles de date diffèrent par la précession, entre autres.</p>'+(start==='other'?'<button id="mod0">Modifier mon point de départ</button>':''));
  if(el('mod0'))el('mod0').onclick=()=>enter(true)
 };
-el('help').onclick=()=>dialog('Pointer sans Siril','<h3>Catalogue et cadrage</h3><p>Ouvre le catalogue, filtre par famille ou hauteur et sélectionne une carte pour examiner le cadrage. Le carré vert représente la photo. Glisse la séparation ou utilise les boutons Photo, 50 / 50 et Schéma. Compare les dimensions et tourne le cadre avant de choisir la cible. Les schémas sont indicatifs.</p><h3>Après l’alignement polaire</h3><p>Le viseur polaire aligne l’axe de la monture. Il ne donne ni l’AD initiale ni la déclinaison du tube. Son repère 0 sert au réticule. L’application simule les mouvements sans mesurer les positions réelles.</p><ol><li>Règle le lieu et l’heure de visée dans la barre du haut. Le 30 décembre 2026 à 20 h 05 est un exemple. Choisis ensuite la cible.</li><li>Le départ à <b>0° plein sud</b> place la lunette à 90° de l’axe polaire, barre horizontale. Le pôle céleste correspond à +90°. Ne modifie jamais la base pour viser une cible.</li><li>Sur le terrain, essaie plutôt <b>Mintaka centrée</b> pour Orion. Centre cette étoile de la ceinture dans l’aperçu. Le départ est alors à sa déclinaison réelle, proche de −0,3°. Consulte les calculs pour la méthode au chronomètre.</li><li>Lance l’animation ou sélectionne un axe. Glisse pour examiner la monture et zoome à deux doigts. Les vues d’axe montrent les rotations de face. La ligne verte prolonge la visée. La vue Axe AD regarde du côté oculaire vers le pôle. Imagine une horloge avec 12 en haut. La barre du contrepoids joue le rôle de l’aiguille des heures. Le trait vert indique la position finale. C’est une aide visuelle approximative, distincte de l’heure de visée et des coordonnées AD. La vue Axe Déc. regarde le tube depuis le côté opposé au contrepoids. Les durées de l’animation sont pédagogiques.</li></ol><h3>Précautions</h3><p>Schéma cinématique simplifié. Les axes et la direction du tube sont calculés, les dimensions sont illustratives. Aucun test de collision. Vérifie le dégagement et l’équilibre avant de relâcher le tube. Inverser le côté du contrepoids change la configuration simulée, sans modifier la cible. Ne force aucun axe et ne vise jamais le Soleil.</p><p>Le lieu reste dans cette page. Aucun accès à ta caméra, aucun envoi de coordonnées. L’heure de saisie est toujours celle de Paris.</p><details><summary>Calculs, données et crédits</summary><p>Catalogue adapté d’<a href="https://github.com/mattiaverga/OpenNGC" target="_blank" rel="noopener">OpenNGC</a> par Mattia Verga et contributeurs, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. La sélection adaptée conserve cette licence. Étoiles brillantes Hipparcos via D3-Celestial (Olaf Frohn).</p><p>Éphémérides topocentriques géométriques, altitude du site supposée nulle. Mouvement propre des étoiles négligé. Positions fixes J2000 arrondies, centres de composition pour les groupes. Les vignettes sont illustratives.</p><p><a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine 2.1.19</a> · Don Cross, MIT. Three.js r160, MIT. Inter, OFL. Vignettes Orion, Pléiades, Andromède issues du DSS2, STScI via CDS HiPS2FITS.</p><p><a target="_blank" rel="noopener" href="https://inter-static.skywatcher.com/downloads/staradventurer2i_upgradekit_installation.pdf">Notice Sky-Watcher</a> · pages 14, 15, 37 et 41.</p></details>');
-const FO=408, NP=3008, MIC=.00376, HF=NP*MIC/(2*FO), fov=120*Math.atan(HF)/rad, pxArc=206264.806*MIC/FO;
+el('help').onclick=()=>dialog('Pointer sans Siril','<h3>Mon matériel</h3><p>Choisis Matériel, puis saisis la focale, le facteur optique et les caractéristiques du capteur. Charger .env rétablit le profil et le lieu. Exporter .env garde une copie privée pour la prochaine sortie.</p><h3>Catalogue et cadrage</h3><p>Ouvre le catalogue, filtre par famille ou hauteur et sélectionne une carte pour examiner le cadrage. Le cadre vert représente la photo. Glisse la séparation ou utilise les boutons Photo, 50 / 50 et Schéma. Compare les dimensions et tourne le cadre avant de choisir la cible. Les schémas sont indicatifs.</p><h3>Après l’alignement polaire</h3><p>Le viseur polaire aligne l’axe de la monture. Il ne donne ni l’AD initiale ni la déclinaison du tube. Son repère 0 sert au réticule. L’application simule les mouvements sans mesurer les positions réelles.</p><ol><li>Règle le lieu et l’heure de visée dans la barre du haut. Le 30 décembre 2026 à 20 h 05 est un exemple. Choisis ensuite la cible.</li><li>Le départ à <b>0° plein sud</b> place la lunette à 90° de l’axe polaire, barre horizontale. Le pôle céleste correspond à +90°. Ne modifie jamais la base pour viser une cible.</li><li>Sur le terrain, essaie plutôt <b>Mintaka centrée</b> pour Orion. Centre cette étoile de la ceinture dans l’aperçu. Le départ est alors à sa déclinaison réelle, proche de −0,3°. Consulte les calculs pour la méthode au chronomètre.</li><li>Lance l’animation ou sélectionne un axe. Glisse pour examiner la monture et zoome à deux doigts. Les vues d’axe montrent les rotations de face. La ligne verte prolonge la visée. La vue Axe AD regarde du côté oculaire vers le pôle. Imagine une horloge avec 12 en haut. La barre du contrepoids joue le rôle de l’aiguille des heures. Le trait vert indique la position finale. C’est une aide visuelle approximative, distincte de l’heure de visée et des coordonnées AD. La vue Axe Déc. regarde le tube depuis le côté opposé au contrepoids. Les durées de l’animation sont pédagogiques.</li></ol><h3>Précautions</h3><p>Schéma cinématique simplifié. Les axes et la direction du tube sont calculés, les dimensions sont illustratives. Aucun test de collision. Vérifie le dégagement et l’équilibre avant de relâcher le tube. Inverser le côté du contrepoids change la configuration simulée, sans modifier la cible. Ne force aucun axe et ne vise jamais le Soleil.</p><p>Le lieu reste dans cette page. Aucun accès à ta caméra. Seules les coordonnées célestes et les paramètres de champ sont utilisés pour les photos en ligne. L’heure de saisie est toujours celle de Paris.</p><details><summary>Calculs, données et crédits</summary><p>Catalogue adapté d’<a href="https://github.com/mattiaverga/OpenNGC" target="_blank" rel="noopener">OpenNGC</a> par Mattia Verga et contributeurs, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. La sélection adaptée conserve cette licence. Étoiles brillantes Hipparcos via D3-Celestial (Olaf Frohn).</p><p>Éphémérides topocentriques géométriques, altitude du site supposée nulle. Mouvement propre des étoiles négligé. Positions fixes J2000 arrondies, centres de composition pour les groupes. Les vignettes sont illustratives.</p><p><a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine 2.1.19</a> · Don Cross, MIT. Three.js r160, MIT. Inter, OFL. Vignettes Orion, Pléiades, Andromède issues du DSS2, STScI via CDS HiPS2FITS.</p><p><a target="_blank" rel="noopener" href="https://inter-static.skywatcher.com/downloads/staradventurer2i_upgradekit_installation.pdf">Notice Sky-Watcher</a> · pages 14, 15, 37 et 41.</p></details>');
+const demoOptics={name:'Exemple 400 mm',focal:400,factor:1,width:3600,height:2400,pitch:3.5,bin:1};
+const gearKeys={name:'PROFILE',focal:'FOCAL_MM',factor:'FACTOR',width:'WIDTH_PX',height:'HEIGHT_PX',pitch:'PIXEL_UM',bin:'BIN'};
+let optics=demoOptics,profiles=[demoOptics],FO,NP,NY,MIC,HF,ratio,fov,fovY,pxArc,skyRatio,skyField,localCoverage;
+const decimal=(v,k=3)=>Number(v.toFixed(k)).toLocaleString('fr-FR',{maximumFractionDigits:k,useGrouping:false});
+function opticalParams(p){
+ const focal=p.focal*p.factor;
+ const width=Math.floor(p.width/p.bin),height=Math.floor(p.height/p.bin),mm=p.pitch*p.bin/1000;
+ const x=width*mm/(2*focal),y=height*mm/(2*focal);
+ return {focal,width,height,mm,x,y,fx:120*Math.atan(x)/rad,fy:120*Math.atan(y)/rad,scale:206264.806*mm/focal}
+}
+function setScale(p){
+ const v=opticalParams(p);
+ FO=v.focal;NP=v.width;NY=v.height;MIC=v.mm;HF=v.x;ratio=NY/NP;fov=v.fx;fovY=v.fy;pxArc=v.scale;
+ skyRatio=Math.hypot(1,ratio)*1.01;
+ skyField=(2*Math.atan(HF*skyRatio)/rad).toFixed(7);
+ localCoverage=Math.tan(2.2709487*rad/2)/HF
+}
+setScale(optics);
+const fieldText=()=>f(fov/60,3)+'° × '+f(fovY/60,3)+'°';
+function gearLabel(){
+ show('gearName',optics.name);
+ show('gearField',decimal(FO,2)+' mm · '+fieldText());
+ el('equipment').title='Modifier le matériel · '+optics.name
+}
+function validateGear(p){
+ if(!p.name||p.name.length>64||/[#\r\n\x00-\x1f]/.test(p.name))throw Error('Indique un nom de profil sans #, sur une seule ligne.');
+ if(![p.focal,p.factor,p.pitch].every(x=>Number.isFinite(x)&&x>0))throw Error('La focale, le facteur optique et la taille des pixels doivent être positifs.');
+ if(![p.width,p.height,p.bin].every(x=>Number.isSafeInteger(x)&&x>0)||p.bin>16)throw Error('Vérifie la résolution et le binning entier de 1 à 16.');
+ const v=opticalParams(p);
+ if(Math.min(v.height,v.width)<1||Math.max(v.height,v.width)>100000||Math.max(v.width/v.height,v.height/v.width)>10)throw Error('Vérifie le format et la résolution du capteur.');
+ if(!(v.focal>=1&&v.focal<=100000&&v.mm<=1&&v.mm>=0.00001&&v.scale>0))throw Error('Vérifie les unités de focale (mm) et de pixel (µm).');
+ return p
+}
+async function readProfile(file){
+ if(file.size>16384)throw Error();
+ const v=Object.create(null),keys=['LATITUDE','LONGITUDE',...Object.values(gearKeys)];
+ for(const line of (await file.text()).split(/\r?\n/)){
+   let row=line.split('#')[0].trim();
+   if(!row)continue;
+   const hit=/^([A-Z_]+)\s*=\s*(.+)$/.exec(row);
+   if(!hit||!keys.includes(hit[1])||Object.hasOwn(v,hit[1]))throw Error();
+   let [,k,x]=hit;
+   if(k==='PROFILE'){v[k]=x.trim();continue}
+   if(!/^[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)$/.test(x))throw Error();
+   v[k]=Number(x.replace(',','.'))
+ }
+ const site='LATITUDE' in v||'LONGITUDE' in v;
+ if(site&&!(v.LATITUDE>=.01&&v.LATITUDE<=89.99&&Math.abs(v.LONGITUDE)<=180))throw Error();
+ const gear=Object.values(gearKeys).some(k=>k in v);
+ if(!gear&&!site)throw Error();
+ const p=gear?validateGear({name:v.PROFILE??'Mon matériel',focal:v.FOCAL_MM,factor:v.FACTOR??1,width:v.WIDTH_PX,height:v.HEIGHT_PX,pitch:v.PIXEL_UM,bin:v.BIN??1}):null;
+ return {p,site:site?[v.LATITUDE,v.LONGITUDE]:null}
+}
+function selectEquipment(p){
+ if(!p)return;
+ optics=p;setScale(p);
+ const ind=profiles.findIndex(q=>q.name===p.name);
+ if(ind<0)profiles.push(p);else profiles[ind]=p;
+ cacheWhen='';recentPhotos.clear();matches=[];gearLabel()
+}
+function gearDialog(from='home'){
+ stop();
+ const panel=el('equipmentDialog'),form=el('equipForm'),pick=el('gearPick'),note=el('gearNotice');
+ let site=null,pending=0;
+ const at=from==='frame'?focusId:idx,target=at<0?custom:catalog[at];
+ const positionAngle=from==='frame'?angle:0;
+ pick.replaceChildren(...profiles.map((p,i)=>new Option(p.name,String(i))),new Option('＋ Nouveau profil','new'));
+ function fill(p){for(const k in gearKeys)el('opt_'+k).value=p[k]??''}
+ function values(){
+   const p={};
+   for(const k in gearKeys){
+     let val=el('opt_'+k).value.trim();
+     p[k]=k==='name'?val:Number(val.replace(',','.'))
+   }
+   return validateGear(p)
+ }
+ function refresh(){
+   el('gearErr').textContent='';
+   try{
+    let p=values();setScale(p);
+    show('eff',decimal(FO,2)+' mm');show('sample',f(pxArc,pxArc<.1?3:2)+'″/px');
+    show('outSize',dotMeasure(NP)+' × '+dotMeasure(NY)+' px');
+    show('outField',fieldText());
+    const it=item(target),m=geom(it,positionAngle*rad);
+    show('trialTarget',target[0]+' · '+positionAngle+'°');
+    show('trialFit',m.status);el('trialFit').style.color=m.cut?amber:mint;
+    const c=el('trial');
+    render(c,it,positionAngle,false,false);
+    el('stats').hidden=false;el('gearApply').disabled=false;el('gearSave').disabled=false;
+   }catch(e){
+    el('stats').hidden=true;show('gearErr',e.message);el('gearApply').disabled=el('gearSave').disabled=true
+   }finally{setScale(optics)}
+ }
+ function chooseProfile(){
+   pending++;site=null;
+   const create=pick.value==='new';
+   fill(create?{...optics,name:'',factor:1,bin:1}:profiles[+pick.value]);
+   note.textContent=create?'Saisis ton matériel. Les valeurs sont modifiables.':'Change le nom pour créer un autre profil.';
+   if(create)el('opt_name').focus();
+   refresh()
+ }
+ pick.value=String(profiles.indexOf(optics));chooseProfile();
+ pick.onchange=chooseProfile;
+ el('newGear').onclick=()=>{pick.value='new';chooseProfile()};
+ for(let k in gearKeys)el('opt_'+k).oninput=refresh;
+ el('gearLoad').onclick=()=>el('gearFile').click();
+ el('gearFile').onchange=async e=>{
+   const file=e.target.files[0];if(!file)return;
+   e.target.value='';const mark=++pending;
+   try{
+     const loaded=await readProfile(file);
+     if(!panel.open||mark!==pending)return;
+     site=loaded.site;
+     if(loaded.p){
+       const index=profiles.findIndex(q=>q.name===loaded.p.name);
+       pick.value=index<0?'new':String(index);fill(loaded.p)
+     }
+     note.textContent=(site?(loaded.p?'Matériel et lieu chargés.':'Lieu chargé, matériel inchangé.'):'Matériel chargé, lieu inchangé.')+' Clique sur Appliquer.';
+     refresh()
+   }catch{if(mark===pending){site=null;note.textContent='Fichier invalide. Vérifie le modèle .env.example.'}}
+ };
+ el('gearSave').onclick=()=>{
+   const p=values(),coords=site||[lat,lon];
+   const lines=['LATITUDE='+coords[0],'LONGITUDE='+coords[1],...Object.entries(gearKeys).map(([k,key])=>key+'='+p[k])];
+   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/plain;charset=utf-8'}));a.download='.env';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+   note.textContent='Copie privée demandée. Elle contient aussi les coordonnées du lieu.'
+ };
+ form.onsubmit=e=>{
+   e.preventDefault();const p=values();selectEquipment(p);
+   if(site)[lat,lon]=site;
+   panel.close();update();
+   if(from==='atlas')atlas();
+   if(from==='frame')inspect(at,true)
+ };
+ el('gearCancel').onclick=()=>panel.close();
+ panel.showModal();panel.scrollTop=0
+}
+el('equipment').onclick=el('gearOpen').onclick=()=>gearDialog();
+for(let b=1;b<=16;b++)el('opt_bin').add(new Option(b+' × '+b,b));
+gearLabel();
+
 const byCode=new Map(catalog.map((o,i)=>[o[5],i]));
 const family={g:'Galaxie',c:'Amas globulaire',o:'Amas ouvert',p:'Nébuleuse planétaire',n:'Nébuleuse',d:'Nébuleuse sombre',r:'Réflexion',s:'Repère',b:'Étoile double',k:'Composition',l:'Système solaire'};
 const colors={o:'#a9caff',c:'#ffe2ab',g:'#ffd2a5',p:'#6df3d2',n:'#ff969f',r:'#89c5ff',d:'#f1ba89',l:'#e4e6f3',b:'#d9e8ff',s:'#c4dfff',k:'#96dfdf'};
@@ -654,13 +862,13 @@ function geom(s,ang=0){
  l=Math.min(l,x-hw);r=Math.max(r,x+hw);t=Math.min(t,y-hh);b=Math.max(b,y+hh);
  return {...p,x,y,rot,hw,hh}
  });
- let extent=2*Math.max(-l,r,-t,b),cut=extent>1,span=Math.max(r-l,b-t);
- return {parts,extent,span,cut,wide:r-l,tall:b-t,small:span<.12,status:!span?'Point de visée':cut?'Cible coupée':span<.12?'Petite cible':'Tient en entier'}
+ let extent=2*Math.max(-l,r,-t/ratio,b/ratio),cut=extent>1+1e-10,span=Math.max(r-l,(b-t)/ratio);
+ return {parts,extent,span,cut,wide:r-l,tall:(b-t)/ratio,longPx:Math.max(r-l,b-t)*NP,small:span<.12,status:!span?'Point de visée':cut?'Cible coupée':span<.12?'Petite cible':'Tient en entier'}
 }
 function quick(){
  const elq=el('quickFrame');let key=idx<0?null:catalog[idx];
  if(!key){elq.style.display='flex';elq.textContent='Voir le cadrage de la cible libre ›';return}elq.style.display='flex';
- let g=geom(item(key));elq.innerHTML='<span>Voir le cadrage · '+(g.span?dotMeasure(g.span*NP)+' px':'repère')+'</span><span style="color:'+(g.cut?amber:mint)+'">'+g.status+' ›</span>';
+ let g=geom(item(key));elq.innerHTML='<span>Voir le cadrage · '+(g.span?dotMeasure(g.longPx)+' px':'repère')+'</span><span style="color:'+(g.cut?amber:mint)+'">'+g.status+' ›</span>';
 }
 function randomFor(key){let v=133;for(const c of String(key))v=(v*31+c.charCodeAt(0))>>>0;return ()=>((v=(Math.imul(1664525,v)+1013904223)>>>0)/4294967296)}
 function starsAround(o){
@@ -700,12 +908,13 @@ function glyphObject(g,p,width,mini){
  g.restore()
 }
 function render(canvas,it,ang,wide,mini){
- let g=canvas.getContext('2d'),n=canvas.width,mid=n/2,m=geom(it,ang),r=mini?1:Math.max(1,wide?m.extent*1.12:1),fw=(mini?n:n*.838)/r;
- let rnd=randomFor(it.o[5]);g.fillStyle='#070e1c';g.fillRect(0,0,n,n);g.save();g.translate(mid,mid);
- if(!wide||mini){g.beginPath();g.rect(-fw/2,-fw/2,fw,fw);g.clip()}
- g.fillStyle='#081122';g.fillRect(-n/2,-n/2,n,n);
+ if(mini){canvas.width=Math.round(340/Math.max(1,ratio));canvas.height=Math.round(340*Math.min(1,ratio))}
+ let g=canvas.getContext('2d'),n=canvas.width,mid=n/2,m=geom(it,ang),r=mini?1:Math.max(1,wide?m.extent*1.12:1),fw=(mini?n:n*.838/Math.max(1,ratio))/r,fh=fw*ratio;
+ let rnd=randomFor(it.o[5]);g.fillStyle='#070e1c';g.fillRect(0,0,n,canvas.height);g.save();g.translate(mid,canvas.height/2);
+ if(!wide||mini){g.beginPath();g.rect(-fw/2,-fh/2,fw,fh);g.clip()}
+ g.fillStyle='#081122';g.fillRect(-n/2,-canvas.height/2,n,canvas.height);
  {
-  let outer=wide?n:fw;
+  let outer=wide?n:Math.max(fw,fh);
   for(let k=0;k<(mini?108:460);k++){
    let x=(rnd()-.5)*outer,y=(rnd()-.5)*outer;
    spot(g,x,y,(rnd()*.0012+.00044)*n,'rgba(169,203,246,'+(.24+.54*rnd())+')')
@@ -721,15 +930,15 @@ function render(canvas,it,ang,wide,mini){
  g.restore();
  if(mini)return;
  g.save();g.translate(mid,mid);
- if(wide&&r>1){g.fillStyle='#02061177';g.beginPath();g.rect(-mid,-mid,n,n);g.rect(-fw/2,-fw/2,fw,fw);g.fill('evenodd')}
- g.lineWidth=n*.0026;g.strokeStyle=mint;g.strokeRect(-fw/2,-fw/2,fw,fw);
+ if(wide&&r>1){g.fillStyle='#02061177';g.beginPath();g.rect(-mid,-mid,n,n);g.rect(-fw/2,-fh/2,fw,fh);g.fill('evenodd')}
+ g.lineWidth=n*.0026;g.strokeStyle=mint;g.strokeRect(-fw/2,-fh/2,fw,fh);
  if(showLabels){
   g.lineWidth=1.6;g.strokeStyle='#8cd3f239';g.beginPath();
-  for(let i of [-1,1]){g.moveTo(-fw/2,i*fw/6);g.lineTo(fw/2,i*fw/6);g.moveTo(i*fw/6,-fw/2);g.lineTo(i*fw/6,fw/2)}g.stroke();
+  for(let i of [-1,1]){g.moveTo(-fw/2,i*fh/6);g.lineTo(fw/2,i*fh/6);g.moveTo(i*fw/6,-fh/2);g.lineTo(i*fw/6,fh/2)}g.stroke();
   g.strokeStyle='#d9fcf7b7';g.beginPath();
   for(let i=0;i<4;i++){g.rotate(Math.PI/2);g.moveTo(n*.009,0);g.lineTo(n*.026,0)}g.stroke()
   for(let p of m.parts){
-   let x=p.x*fw,y=p.y*fw;if(Math.max(Math.abs(x),Math.abs(y))>mid*.91)continue;
+   let x=p.x*fw,y=p.y*fw;if(Math.max(Math.abs(x),Math.abs(y))>mid*.91||!wide&&(Math.abs(x)>fw/2||Math.abs(y)>fh/2))continue;
    let dx=x>n*.19?-1:1,dy=y<-n*.22?1:-1;
    let lx=x+dx*n*.096,ly=y+dy*n*.064;
    g.strokeStyle='#f0f9ffbd';g.beginPath();g.moveTo(x+dx*n*.012,y+dy*n*.009);g.lineTo(lx,ly);g.stroke();
@@ -741,8 +950,8 @@ function render(canvas,it,ang,wide,mini){
  let len=fw*.5,bar=Math.min(n*.24,fw*.28),arc=Math.atan(bar/fw*2*HF)/rad*60;
  let x=-.412*n,y=.461*n;g.strokeStyle=mint;g.lineWidth=n*.0026;g.beginPath();g.moveTo(x,y-n*.008);g.lineTo(x,y);g.lineTo(x+bar,y);g.lineTo(x+bar,y-n*.008);g.stroke();
  g.fillText(numA(arc),x+bar+n*.067,y-.003*n);
- g.fillStyle='#b9ccdf';g.fillText('3 008 × 3 008 px',.32*n,y);
- g.font='700 '+n*.021+'px Inter,sans-serif';g.fillText('CAPTEUR  /  '+f(fov/60,3)+'° × '+f(fov/60,3)+'°',0,-n*.46);
+ g.fillStyle='#b9ccdf';g.fillText(dotMeasure(NP)+' × '+dotMeasure(NY)+' px',.32*n,y);
+ g.font='700 '+n*.021+'px Inter,sans-serif';g.fillText('CAPTEUR  /  '+fieldText(),0,-n*.46);
  g.save();g.translate(n*.335,-n*.326);let arm=n*.052;g.strokeStyle='#e7eefe';g.lineWidth=n*.0028;
  for(let [name,a] of [['N',-ang],['E',-ang+Math.PI/2]]){let u=-Math.sin(a),v=-Math.cos(a);g.beginPath();g.moveTo(0,0);g.lineTo(arm*u,arm*v);g.stroke();g.fillStyle=paleColor();g.fillText(name,1.32*arm*u,1.32*arm*v)}
  g.restore();g.restore()
@@ -756,15 +965,15 @@ function choose(i){
 }
 function atlas(){
  dialog('Catalogue de cadrage',`<div class="filters"><input type="search" id="searchBox" aria-label="Recherche" placeholder="Nom, M42, NGC 891…"><select id="sortType" aria-label="Famille"><option value="*">Toutes les familles</option><option value="mess">Catalogue Messier</option><option value="neb">Nébuleuses</option><option value="g">Galaxies</option><option value="cluster">Amas</option><option value="k">Compositions</option><option value="l">Système solaire</option><option value="s">Étoiles repères</option></select><select id="fitType" aria-label="Cadrage"><option value="*">Tous les cadrages</option><option value="good">Tient en entier</option><option value="large">Dépasse le cadre</option><option value="tiny">Petites cibles</option></select><select id="sortAlt" aria-label="Hauteur et tri"><option value="def">Sélection initiale</option><option value="now">Hauteur ≥ 20°</option><option value="up">Au-dessus de 0°</option><option value="high">Hauteur décroissante</option><option value="sz">Taille décroissante</option></select></div>
- <div class="spread resultBar"><b id="numFound"></b><small>Champ de 1,59° · Nord en haut · ${localParts(when)[0].split('-').reverse().join('/')} à ${localParts(when)[1].slice(0,5)}</small><button class="thin" id="emptyFilter">Réinitialiser</button></div>
+ <div class="spread resultBar"><b id="numFound"></b><small>Champ ${fieldText()} · Nord en haut · ${localParts(when)[0].split('-').reverse().join('/')} à ${localParts(when)[1].slice(0,5)}</small><button class="thin equipLink" id="atlasGear">Matériel</button><button class="thin" id="emptyFilter">Réinitialiser</button></div>
  <div class="galleryCompare"><button data-share="100">Photo</button><button data-share="50">50 / 50</button><button data-share="0">Schéma</button><input id="galleryShare" type="range" min="0" max="100" value="50" aria-label="Part de photo dans les vignettes"><span id="pctLabel"></span><small id="loadedCount"></small><button id="loadPage" title="Charger via Internet les photos DSS2 de cette page">Charger les photos</button></div>
  <div id="catalogGrid" class="catalogGrid"></div>
  <div class="spread"><div class="footnav"><button class="thin" id="pagePrev" aria-label="Page précédente">←</button><span id="page"></span><button class="thin" id="pageNext" aria-label="Page suivante">→</button></div><button id="manual" class="thin">+ Cible personnalisée</button></div>
- <p class="note">Ouvre une fiche pour charger sa photo et faire glisser la séparation. Les 24 premières photos sont intégrées. Les suivantes utilisent Internet. Schémas indicatifs, données OpenNGC.</p>`);modal.className='atlas';
+ <p class="note">Ouvre une fiche pour charger sa photo et faire glisser la séparation. Les photos adaptées au champ se chargent en ligne si les images intégrées ne suffisent pas. Schémas indicatifs, données OpenNGC.</p>`);modal.className='atlas';
  for(let [id,key] of [['searchBox','q'],['sortType','cat'],['fitType','fit'],['sortAlt','sort']]){
   let node=el(id);node.value=filterState[key];node.oninput=()=>{filterState[key]=node.value;filterState.page=0;listPage()}
  }
- attachGallery();el('manual').onclick=()=>enter(false);
+ el('atlasGear').onclick=()=>gearDialog('atlas');attachGallery();el('manual').onclick=()=>enter(false);
  el('emptyFilter').onclick=()=>{Object.assign(filterState,{q:'',cat:'*',fit:'*',sort:'def',page:0});atlas()};
  el('pagePrev').onclick=()=>{filterState.page--;listPage()};
  el('pageNext').onclick=()=>{filterState.page++;listPage()};
@@ -793,28 +1002,29 @@ function listPage(){
  const grid=el('catalogGrid');
  setupPagePhotos(grid,result,all);
  grid.innerHTML=result.map(i=>{
- let {o,alt,g}=all[i],sz=g.span?dotMeasure(g.span*NP)+' px':'Repère',col=!g.span?'#b6c8df':g.cut?amber:g.small?'#b2ccff':mint;
+ let {o,alt,g}=all[i],sz=g.span?dotMeasure(g.longPx)+' px':'Repère',col=!g.span?'#b6c8df':g.cut?amber:g.small?'#b2ccff':mint;
  return `<button data-object="${i}" class="card ${idx===i?'chosen':''}"><div class="picture"><canvas width="340" height="340"></canvas><span class="idpill">${o[5]}</span><span class="high" style="color:${alt>=20?mint:alt>0?amber:'#bdc4cf'}">${Math.round(alt)}°</span><span style="color:${col}" class="fitTag">${g.status}</span></div><div class="below"><b>${o[0]}</b><small>${o[6]==='k'?'Groupe':family[o[6]]} · ${sz}</small></div></button>`
  }).join('')||'<div class="empty">Aucune correspondance. Essaie un identifiant sans filtre de hauteur.</div>';
  grid.scrollTop=0;
- grid.querySelectorAll('button').forEach(button=>{let k=+button.dataset.object;render(button.querySelector('canvas'),all[k],0,false,true);thumb(button,k,all[k]);button.onclick=()=>inspect(k)})
+ grid.querySelectorAll('button').forEach(button=>{let k=+button.dataset.object;button.querySelector('.picture').style.width=(100/Math.max(1,ratio))+'%';render(button.querySelector('canvas'),all[k],0,false,true);thumb(button,k,all[k]);button.onclick=()=>inspect(k)})
 }
 
 // The local sky cutouts include a margin so the corners stay covered at 45°.
-const skyRatio=1.43,skyField=(2*Math.atan(HF*skyRatio)/rad).toFixed(7);
+
 const recentPhotos=new Map(), solarDiam={Moon:1,Mars:1,Jupiter:.93,Saturn:.36};
 let share=50;
 function dssURL(o,mirror=false){
  const host=mirror?'alaskybis':'alasky';
  return 'https://'+host+'.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=1024&height=1024&fov='+skyField+'&projection=TAN&coordsys=icrs&ra='+o[2]+'&dec='+o[3]+'&format=jpg'
 }
-function stored(i){return i>=0&&(localFrames[i]||recentPhotos.get(i))}
+function bundled(i){return i>=0&&localFrames[i]&&(catalog[i][6]==='l'||localCoverage>=Math.hypot(1,ratio))}
+function stored(i){return i>=0&&(bundled(i)?localFrames[i]:recentPhotos.get(i))}
 function loadFrame(i,o,ready,failed,mirror=false){
- const src=stored(i),img=new Image();
+ const src=stored(i),img=new Image(),requested=skyField;img.coverage=bundled(i)?localCoverage:skyRatio;
  img.referrerPolicy='no-referrer';img.decoding='async';
  img.onload=()=>{
    if(!img.naturalWidth||(!src&&img.naturalWidth!==1024)){failed();return}
-   if(!src&&i>=0){
+   if(!src&&i>=0&&requested===skyField){
     recentPhotos.set(i,img);
     if(recentPhotos.size>45)recentPhotos.delete(recentPhotos.keys().next().value)
    }
@@ -825,9 +1035,11 @@ function loadFrame(i,o,ready,failed,mirror=false){
  img.src=src||dssURL(o,mirror)
 }
 function drawSky(cn,img,it,ang){
+ let maxSize=cn.id==='skyLayer'?1024:340;
+ cn.width=Math.round(maxSize/Math.max(1,ratio));cn.height=Math.round(maxSize*Math.min(1,ratio));
  const g=cn.getContext('2d'),n=cn.width,k=it.o[4];
- g.fillStyle='#020409';g.fillRect(0,0,n,n);g.save();g.translate(n/2,n/2);g.rotate(ang);
- let s=skyRatio*n;
+ g.fillStyle='#020409';g.fillRect(0,0,n,cn.height);g.save();g.translate(n/2,cn.height/2);g.rotate(ang);
+ let s=img.coverage*n;
  if(it.o[6]==='l'){
   s=it.parts[0].a*2*n/solarDiam[k];
   g.imageSmoothingQuality='high';
@@ -869,9 +1081,9 @@ function installCompare(i,it){
  let loaded=null,rotation=0,mirror=false;
  function reframe(a,wide,m){
   rotation=a;
-  const w=83.8/Math.max(1,wide?m.extent*1.12:1);
+  const w=83.8/Math.max(1,ratio)/Math.max(1,wide?m.extent*1.12:1);
   box.style.width=w+'%';
-  box.style.left=box.style.top=(100-w)/2+'%';
+  box.style.height=w*ratio+'%';box.style.left=(100-w)/2+'%';box.style.top=(100-w*ratio)/2+'%';
   if(loaded)drawSky(cn,loaded,it,a)
  }
  function request(){
@@ -942,7 +1154,7 @@ function inspect(i,keep=false){
  let k=matches.indexOf(i);
  if(i<0){it={o:[...custom],parts:[],alt:it.alt};it.o[5]='Centre';it.o[6]='s';it.o[7]=+custom[7]||0;it.o[8]=+custom[8]||it.o[7];it.o[9]=custom[9]||0;it.parts=[part(it.o,it.o)];o=it.o}
  const info=o[6]==='k'?o[1]:o[5]+(o[11]&&o[11]!==o[5]?' · '+o[11]:'')+(o[10]?' · '+o[10]:'');
- dialog('Cadrage sur l’ASI533MC Pro',`<div class="spread"><button class="thin" id="backList">← Catalogue</button><div class="tnav"><button id="pv" aria-label="Cible précédente">←</button><small id="pos"></small><button aria-label="Cible suivante" id="nx">→</button></div></div>
+ dialog('Cadrage · '+decimal(FO,2)+' mm',`<div class="spread frameTop"><button class="thin" id="backList">← Catalogue</button><button class="thin equipLink" id="frameGear">Matériel</button><div class="tnav"><button id="pv" aria-label="Cible précédente">←</button><small id="pos"></small><button aria-label="Cible suivante" id="nx">→</button></div></div>
  <div class="fcWrap"><div class="plate"><div class="comparison"><canvas width="1050" height="1050" id="preview" aria-label="Schéma à l’échelle de la cible et du champ photographique"></canvas>
  <div id="reveal" hidden><canvas width="1024" height="1024" id="skyLayer" aria-label="Photographie de référence"></canvas>
  <div class="lineGrip" aria-hidden="true"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8L4 12L8 16 M16 8L20 12L16 16"/></svg></span></div>
@@ -955,11 +1167,11 @@ function inspect(i,keep=false){
  <label class="rotlabel" for="rot">Rotation du capteur <b id="numAngle"></b></label><input type="range" id="rot" min="0" max="180" step="1" value="${angle}">
  <div class="spread"><button id="straight">Nord en haut</button><button id="best">Meilleur angle</button></div>
  <p class="meta" id="anno"></p><button class="primary" id="useTarget">Viser avec la monture 3D →</button></div></div>
- <details><summary>Échelle, méthode et sources</summary><p>Askar 60F à 408 mm, pixels de 3,76 µm, bin 1. Champ de ${f(fov,2)}′ par côté, soit ${f(pxArc,2)}″ par pixel. Le carré vert délimite la photo. Une valeur supérieure à 100 % signifie que la cible est plus large ou plus haute que le capteur. Un cadrage décentré peut aussi couper un bord. La rotation est mesurée depuis le nord, vers l’est.</p>
+ <details><summary>Échelle, méthode et sources</summary><p>${decimal(FO,2)} mm, pixels natifs de ${decimal(optics.pitch)} µm, bin ${optics.bin}. Champ de ${fieldText()}, soit ${f(pxArc,2)}″ par pixel. Le cadre vert délimite la photo. Une valeur supérieure à 100 % signifie que la cible est plus large ou plus haute que le capteur. Un cadrage décentré peut aussi couper un bord. La rotation est mesurée depuis le nord, vers l’est.</p>
  <p>Enveloppes elliptiques à l’échelle. Le tracé interne et les étoiles de fond sont illustratifs. Les principaux repères stellaires proches des objets du ciel profond proviennent d’Hipparcos via D3-Celestial. La taille d’une nébuleuse dépend du contour retenu. Les dimensions d’amas ne décrivent pas forcément les gaz environnants.</p>
- <p>Adaptation de <a href="https://github.com/mattiaverga/OpenNGC" target="_blank" rel="noopener">OpenNGC</a>, Mattia Verga et contributeurs, sous <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. M102 est associé ici à NGC 5866. M40 et M73 sont des estimations. Glisse la barre sur la photo ou utilise les flèches du clavier. La comparaison est limitée au carré du capteur. La vue large conserve le schéma à l’extérieur du carré.</p><p>Photographies DSS2 (STScI, Palomar et Anglo-Australian Observatory) via CDS HiPS2FITS. Les champs en ligne utilisent les coordonnées célestes de la cible, jamais ta position terrestre. Les images d’archives ne simulent pas ton exposition. Système solaire · NASA/JPL/USGS (PIA00302, PIA00343, PIA00407) et NASA/JPL/Space Science Institute (PIA11141). Les disques sont mis à l’échelle sans prédire les détails de surface ni l’inclinaison des anneaux.</p></details>`);
+ <p>Adaptation de <a href="https://github.com/mattiaverga/OpenNGC" target="_blank" rel="noopener">OpenNGC</a>, Mattia Verga et contributeurs, sous <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. M102 est associé ici à NGC 5866. M40 et M73 sont des estimations. Glisse la barre sur la photo ou utilise les flèches du clavier. La comparaison est limitée au champ du capteur. La vue large conserve le schéma à l’extérieur du cadre.</p><p>Photographies DSS2 (STScI, Palomar et Anglo-Australian Observatory) via CDS HiPS2FITS. Les champs en ligne utilisent les coordonnées célestes de la cible, jamais ta position terrestre. Les images d’archives ne simulent pas ton exposition. Système solaire · NASA/JPL/USGS (PIA00302, PIA00343, PIA00407) et NASA/JPL/Space Science Institute (PIA11141). Les disques sont mis à l’échelle sans prédire les détails de surface ni l’inclinaison des anneaux.</p></details>`);
  modal.className='atlas';
- el('backList').onclick=atlas;el('useTarget').onclick=()=>choose(i);
+ el('frameGear').textContent=innerWidth<540?'Matériel':'Matériel · '+optics.name;el('frameGear').onclick=()=>gearDialog('frame');el('backList').onclick=atlas;el('useTarget').onclick=()=>choose(i);
  let sequence=k<0?catalog.map((o,i)=>i):matches;
  if(k<0)k=i;
  el('pv').disabled=k<=0;el('nx').disabled=k<0||k>=sequence.length-1;
@@ -969,11 +1181,11 @@ function inspect(i,keep=false){
  const cn=el('preview'),reframe=installCompare(i,it);
  function paint(){
  let a=angle*rad,m=geom(it,a),p=m.parts[0],none=!m.span;
- let l=m.wide*NP,h=m.tall*NP;
- show('extent',none?'Ponctuel':m.parts.length>1?numA(120*Math.atan(m.wide*HF)/rad)+' × '+numA(120*Math.atan(m.tall*HF)/rad):numA(p.alpha)+(p.alpha!==p.beta?' × '+numA(p.beta):''));
+ let l=m.wide*NP,h=m.tall*NY;
+ show('extent',none?'Ponctuel':m.parts.length>1?numA(120*Math.atan(m.wide*HF)/rad)+' × '+numA(120*Math.atan(m.tall*HF*ratio)/rad):numA(p.alpha)+(p.alpha!==p.beta?' × '+numA(p.beta):''));
  show('pixels',none?'—':dotMeasure(l)+' × '+dotMeasure(h));show('portion',none?'—':f(100*m.wide,1)+' %');show('vert',none?'—':f(100*m.tall,1)+' %');
- let span=Math.min(...Array.from({length:90},(_,j)=>geom(it,j*rad).extent));
- let advice=none?'Repère ponctuel. La largeur de son image dépend de la mise au point et de la turbulence.':m.cut?(span<=1?'Un bord est coupé. Essaie « Meilleur angle » pour faire tenir la cible.':'Le cadre coupe la cible. Essaie une mosaïque ou un champ plus large.'):m.small?'Cible petite à 408 mm. Prévois un recadrage pour la mettre en valeur.':'La cible tient dans le cadre'+(m.extent>.9?' avec peu de marge.':'.');
+ let span=Math.min(...Array.from({length:180},(_,j)=>geom(it,j*rad).extent));
+ let advice=none?'Repère ponctuel. La largeur de son image dépend de la mise au point et de la turbulence.':m.cut?(span<=1?'Un bord est coupé. Essaie « Meilleur angle » pour faire tenir la cible.':'Le cadre coupe la cible. Essaie une mosaïque ou un champ plus large.'):m.small?'Cible petite à '+decimal(FO,2)+' mm. Prévois un recadrage pour la mettre en valeur.':'La cible tient dans le cadre'+(m.extent>.9?' avec peu de marge.':'.');
  show('fitAdvice',advice);el('fitAdvice').style.color=m.cut?amber:mint;
  let special=o[6]==='l'?'Disque à la date et au lieu choisis, sans phase ni anneaux.':o[6]==='k'?'Dimensions du groupe projeté. Les contours des objets sont approximatifs.':o[6]==='s'&&i>=0?'Le symbole indique seulement la position.':i<0?'Dimensions saisies manuellement.':o[5]==='M40'||o[5]==='M73'?'Étendue estimée du groupe d’étoiles.':'Dimensions indicatives du catalogue OpenNGC.';
  let missing=m.parts.some(p=>p.a!==p.b&&p.t[9]==null);
@@ -987,7 +1199,7 @@ function inspect(i,keep=false){
  el('actual').onclick=()=>fieldMode('photo');el('far').onclick=()=>fieldMode('wide');el('guides').onclick=()=>{showLabels=!showLabels;paint()};
  function rotate(v){angle=v;paint()}
  el('rot').oninput=e=>rotate(+e.target.value);el('straight').onclick=()=>rotate(0);
- el('best').onclick=()=>{let best=0,val=Infinity;for(let j=0;j<90;j++){let v=geom(it,j*rad).extent;if(v<val-1e-8){val=v;best=j}}rotate(best)};
+ el('best').onclick=()=>{let best=0,val=Infinity;for(let j=0;j<180;j++){let v=geom(it,j*rad).extent;if(v<val-1e-8){val=v;best=j}}rotate(best)};
  paint()
 }
 el('library').onclick=el('pick').onclick=atlas;
